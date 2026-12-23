@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Generator Modul Ajar SD</title>
+<meta name="claude:search" content="Generator modul ajar untuk guru SD. Guru mengisi nama penyusun, sekolah, kelas, mata pelajaran, dan materi, lalu mendapat modul ajar lengkap, materi ajar, dan LKPD bergaya poster yang bisa diedit dan diunduh. Tampilan gelap bernuansa papan tulis.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1f1c;--panel:#172c27;--line:#31504a;--chalk:#eef4ea;--muted:#a3bbb3;--yellow:#ffd666;--coral:#ff8f7a;--sky:#86d3f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--chalk);font:16px/1.6 Nunito,system-ui,sans-serif}
+main,header{max-width:1120px;margin:auto;padding:20px}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.2}
+h1{font-size:clamp(2rem,6vw,3.2rem);margin:12px 0 4px;color:var(--yellow)}
+header p{color:var(--muted);margin:0}
+.tray{height:8px;width:180px;border-radius:8px;background:linear-gradient(90deg,var(--yellow) 33%,var(--coral) 33% 66%,var(--sky) 66%)}
+main{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{display:block;font-weight:700;font-size:.9rem;margin-top:12px}
+input,select,textarea{width:100%;margin-top:4px;padding:9px 11px;background:var(--bg);color:var(--chalk);border:1px solid var(--line);border-radius:8px;font:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:700 1rem Nunito,sans-serif;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;background:var(--yellow);color:#14241f}
+button.alt{background:transparent;color:var(--chalk);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+#go{width:100%;margin-top:18px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#status{color:var(--sky);margin:0 0 10px}
+#doc h2{color:var(--yellow);text-align:center;margin:4px 0}
+#doc h3{color:var(--sky);border-bottom:2px dashed var(--line);padding-bottom:4px;margin-top:26px}
+table{width:100%;border-collapse:collapse}td{border:1px solid var(--line);padding:5px 9px;vertical-align:top}
+.sign{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px}
+@media print{:root{--bg:#fff;--panel:#fff;--line:#999;--chalk:#000;--yellow:#000;--sky:#000}header,form,.bar,#status{display:none!important}main{display:block}.panel{border:0}}
+.poster{background:#fff8e4;color:#1d3335;border:8px dashed #ff8a70;border-radius:24px;padding:16px;margin-top:32px}
+.poster h2{background:#ffd666;color:#1d3335!important;border-radius:14px;padding:10px}
+.pics{font-size:clamp(2.2rem,9vw,4rem);text-align:center;margin:8px 0}
+.act{border:3px solid #1d3335;border-radius:16px;padding:12px;margin:12px 0;background:#d9f2ff}
+.act:nth-of-type(2n){background:#e3f7cf}.act:nth-of-type(3n){background:#ffe3ef}
+.act .e{font-size:3rem;float:right}.act h3{color:#1d3335!important;border:0!important;margin:0!important}
+.garis{clear:both;line-height:2.2;color:#678;overflow:hidden;white-space:nowrap}
+@media print{.poster{break-before:page}.act{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<header><div class="tray"></div><h1>Generator Modul Ajar SD</h1><p>Isi data kelas Anda, lalu terima modul ajar lengkap yang siap diperiksa dan diedit.</p></header>
+<main>
+<form class="panel" id="f">
+<label>Nama penyusun<input name="penyusun" required placeholder="Nama lengkap dan gelar"></label>
+<label>NIP penyusun<input name="nip" placeholder="Boleh dikosongkan"></label>
+<label>Nama sekolah<input name="sekolah" required placeholder="SD Negeri …"></label>
+<label>Nama kepala sekolah<input name="kepsek"></label>
+<label>NIP kepala sekolah<input name="nipks"></label>
+<div class="two"><label>Kelas<select name="kelas"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+<label>Semester<select name="semester"><option>Ganjil</option><option>Genap</option></select></label></div>
+<label>Mata pelajaran<select name="mapel"><option>Bahasa Indonesia</option><option>Matematika</option><option>IPAS</option><option>Pendidikan Pancasila</option><option>Bahasa Inggris</option><option>Seni dan Budaya</option><option>PJOK</option><option>Pendidikan Agama dan Budi Pekerti</option><option>Koding dan Kecerdasan Artifisial</option><option>Muatan Lokal</option></select></label>
+<label>Materi atau topik<input name="topik" required placeholder="Contoh: Pecahan senilai"></label>
+<div class="two"><label>Alokasi waktu<input name="waktu" value="2 × 35 menit"></label><label>Tahun ajaran<input name="tahun" value="2026/2027"></label></div>
+<label>Model pembelajaran<select name="model"><option>Problem Based Learning</option><option>Project Based Learning</option><option>Discovery Learning</option><option>Inquiry Learning</option><option>Cooperative Learning</option></select></label>
+<label>Keterangan tambahan<textarea name="ket" rows="4" placeholder="Jumlah siswa, kondisi kelas, media yang tersedia, kebutuhan khusus…"></textarea></label>
+<button id="go">Buat modul ajar</button>
+<p style="margin-bottom:0"><b>Isi materi otomatis (opsional)</b><br>1. Salin perintah, tempel di aplikasi AI. 2. Tempel jawabannya di bawah. 3. Tekan “Buat modul ajar”.</p>
+<button type="button" class="alt" id="pr">Salin perintah AI</button>
+<label>Jawaban AI<textarea id="ai" rows="4"></textarea></label>
+</form>
+<section class="panel">
+<div class="bar" id="bar" hidden><button id="dl" type="button">Unduh Word</button><button class="alt" id="cp" type="button">Salin teks</button><button class="alt" type="button" onclick="print()">Cetak / PDF</button></div>
+<p id="status" role="status"></p>
+<article id="doc"><p style="color:var(--muted)">Modul ajar akan tampil di sini. Isi formulir, lalu tekan “Buat modul ajar”.</p></article>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),f=$('#f'),doc=$('#doc'),st=$('#status');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const bagian={kompetensiAwal:'Kompetensi awal',profil:'Dimensi profil lulusan',sarana:'Sarana dan prasarana',target:'Target peserta didik',capaian:'Capaian pembelajaran (rumusan ringkas, cocokkan dengan dokumen resmi)',tujuan:'Tujuan pembelajaran',pemahaman:'Pemahaman bermakna',pemantik:'Pertanyaan pemantik',pendahuluan:'Kegiatan pendahuluan',inti:'Kegiatan inti (memahami, mengaplikasi, merefleksi)',penutup:'Kegiatan penutup',asesmen:'Asesmen (diagnostik, formatif, sumatif)',rubrik:'Rubrik penilaian',diferensiasi:'Pengayaan dan remedial',refleksi:'Refleksi guru dan peserta didik',materi:'Materi ajar',glosarium:'Glosarium',pustaka:'Daftar pustaka'};
+try{const s=JSON.parse(localStorage.getItem('ma')||'{}');for(const k in s)if(f.elements[k])f.elements[k].value=s[k]}catch(e){}
+const fase=k=>k<3?'A':k<5?'B':'C';
+function contoh(d){const t=d.topik;return{kompetensiAwal:[`Peserta didik memiliki pengetahuan sehari-hari yang terkait dengan ${t}.`],profil:['Penalaran kritis','Kolaborasi','Kreativitas','Komunikasi'],sarana:['Papan tulis, buku siswa, LKPD, benda konkret di sekitar kelas'],target:['Peserta didik reguler, dengan pendampingan bagi yang memerlukan'],capaian:`(Salin capaian pembelajaran ${d.mapel} Fase ${fase(+d.kelas)} dari dokumen resmi.)`,tujuan:[`Menjelaskan konsep ${t} dengan bahasa sendiri.`,`Menerapkan ${t} untuk menyelesaikan masalah sederhana.`,`Menyampaikan hasil kerja kelompok tentang ${t}.`],pemahaman:`${t} dapat ditemukan dan digunakan dalam kehidupan sehari-hari.`,pemantik:[`Di mana kamu pernah menjumpai ${t}?`,`Mengapa kita perlu memahami ${t}?`],pendahuluan:['Salam, doa, dan cek kehadiran (3 menit)','Apersepsi dan pertanyaan pemantik (5 menit)','Menyampaikan tujuan pembelajaran (2 menit)'],inti:[`Memahami: mengamati contoh ${t} dan berdiskusi.`,`Mengaplikasi: mengerjakan LKPD dalam kelompok dengan model ${d.model}.`,'Mempresentasikan hasil dan saling memberi tanggapan.','Merefleksi: menyimpulkan cara yang dipakai dan kesulitannya.'],penutup:['Menyimpulkan bersama','Refleksi dan tindak lanjut','Doa penutup'],asesmen:['Diagnostik: tanya jawab awal','Formatif: observasi diskusi dan LKPD',`Sumatif: tes singkat tentang ${t}`],rubrik:['4 Sangat baik: tepat, lengkap, mandiri','3 Baik: sebagian besar tepat','2 Cukup: perlu sedikit bimbingan','1 Perlu bimbingan: belum memahami konsep'],diferensiasi:[`Pengayaan: membuat soal atau karya tentang ${t}.`,'Remedial: bimbingan dengan benda konkret dan tutor sebaya.'],refleksi:['Apakah tujuan pembelajaran tercapai?','Bagian mana yang paling menyenangkan atau sulit?'],lkpd:[{emoji:'👀',judul:'Amati',tugas:`Tuliskan 3 contoh ${t} di sekitarmu.`},{emoji:'🎨',judul:'Gambar',tugas:`Gambarlah salah satu contoh ${t}.`},{emoji:'💬',judul:'Ceritakan',tugas:`Jelaskan ${t} kepada temanmu, lalu tulis kesimpulannya.`}],materi:[`Pengertian: (lengkapi penjelasan ${t}).`,`Contoh: (lengkapi contoh ${t} yang dekat dengan siswa).`],emoji:'🔍📖✏️🌟',glosarium:[`${t}: (isi pengertiannya)`],pustaka:['Buku Guru dan Buku Siswa sesuai mata pelajaran dan kelas']}}
+function tampil(d,m){const isi=v=>Array.isArray(v)?'<ul>'+v.map(x=>'<li>'+isi(x)+'</li>').join('')+'</ul>':v&&typeof v=='object'?Object.entries(v).map(([k,x])=>'<b>'+esc(k)+':</b> '+isi(x)).join('<br>'):esc(v);
+const id=[['Penyusun',d.penyusun],['Nama sekolah',d.sekolah],['Tahun ajaran',d.tahun],['Jenjang','SD'],['Fase / Kelas',fase(+d.kelas)+' / '+d.kelas],['Semester',d.semester],['Mata pelajaran',d.mapel],['Materi',d.topik],['Alokasi waktu',d.waktu],['Model',d.model],['Pendekatan','Pembelajaran mendalam: berkesadaran, bermakna, menggembirakan']];
+const ttd=(j,n,p)=>`<div>${j}<br><br><br><br><u>${esc(n||'…………………………')}</u><br>NIP. ${esc(p||'…………………')}</div>`;
+doc.innerHTML=`<h2>MODUL AJAR ${esc(d.mapel.toUpperCase())}</h2><h2>${esc(d.topik)}</h2><h3>Identitas modul</h3><table border="1" cellspacing="0">${id.map(r=>`<tr><td><b>${r[0]}</b></td><td>${esc(r[1])}</td></tr>`).join('')}</table>`+Object.entries(bagian).filter(([k])=>m[k]).map(([k,j])=>`<h3>${j}</h3><div>${isi(m[k])}</div>`).join('')+`<div class="sign">${ttd('Mengetahui,<br>Kepala Sekolah',d.kepsek,d.nipks)}${ttd('……………, ………… 20……<br>Penyusun',d.penyusun,d.nip)}</div>`;
+const g='<div class="garis">'+('.'.repeat(160)+'<br>').repeat(3)+'</div>';
+doc.innerHTML+=`<section class="poster"><h2>🚀 LKPD: Petualangan ${esc(d.topik)}</h2><p class="pics">${esc(m.emoji||'🔍📖✏️🌟')}</p><p><b>${esc(d.sekolah)}</b>, kelas ${esc(d.kelas)}<br>Kelompok: ……………………<br>Anggota: …………………………………</p>${[].concat(m.lkpd||[]).map((x,i)=>`<div class="act"><span class="e">${esc(x.emoji||'✏️')}</span><h3>Misi ${i+1}: ${esc(x.judul||'')}</h3><p>${esc(x.tugas||x)}</p>${g}</div>`).join('')}<p class="pics">⭐⭐⭐</p><p style="text-align:center"><b>Warnai bintang sesuai perasaanmu hari ini!</b></p></section>`;
+doc.contentEditable=true;$('#bar').hidden=false;$('#dl').hidden=false}
+const data=()=>{const d=Object.fromEntries(new FormData(f));try{localStorage.setItem('ma',JSON.stringify(d))}catch(e){}return d};
+const perintah=d=>`Anda pengembang kurikulum SD di Indonesia (pendekatan pembelajaran mendalam). Susun modul ajar yang konkret dan sesuai usia. Data: ${JSON.stringify({kelas:d.kelas,mapel:d.mapel,topik:d.topik,waktu:d.waktu,model:d.model,keterangan:d.ket})}. Balas HANYA objek JSON dengan kunci: ${Object.keys(bagian).join(', ')}, emoji, lkpd. Nilai berupa string atau array string. materi: 4 penjelasan lengkap dengan contoh dan fakta benar. emoji: 4 emoji sesuai topik. lkpd: array 3 objek {emoji,judul,tugas}. Dimensi profil lulusan: keimanan dan ketakwaan, kewargaan, penalaran kritis, kreativitas, kolaborasi, kemandirian, kesehatan, komunikasi. Jangan mengarang judul pustaka.`;
+$('#pr').onclick=async()=>{if(!f.reportValidity())return;const t=perintah(data());try{await navigator.clipboard.writeText(t);st.textContent='Perintah disalin. Tempel di aplikasi AI Anda.'}catch(e){$('#ai').value=t;$('#ai').select();st.textContent='Salin teks di kotak, lalu ganti dengan jawaban AI.'}};
+f.onsubmit=e=>{e.preventDefault();const d=data(),t=$('#ai').value.trim();let m=contoh(d),pesan='Kerangka dasar selesai. Lengkapi bagian dalam kurung, atau isi otomatis dengan AI.';
+if(t){try{m=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));if(!m.materi)throw 0;pesan='Modul selesai. Periksa isinya sebelum dipakai.'}catch(err){m=contoh(d);pesan='Jawaban AI tidak terbaca. Salin seluruh jawaban dari tanda { sampai }.'}}
+tampil(d,m);st.textContent=pesan;doc.scrollIntoView()};
+$('#dl').onclick=async()=>{const data='\ufeff<html><head><meta charset="utf-8"><style>body{font-family:Calibri}table{width:100%;border-collapse:collapse}td{padding:5px}.sign div{margin-top:30px}.poster{page-break-before:always;background:#fff8e4}.act{border:2px solid #1d3335;padding:8px;margin:10px 0}.pics{font-size:36pt;text-align:center}</style></head><body>'+doc.innerHTML+'</body></html>';
+const u=URL.createObjectURL(new Blob([data],{type:'application/msword'})),l=document.createElement('a');l.href=u;l.download='modul-ajar.doc';l.click();setTimeout(()=>URL.revokeObjectURL(u),1000);st.textContent='File diunduh.'};
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(doc.innerText);st.textContent='Teks disalin.'}catch(e){getSelection().selectAllChildren(doc);st.textContent='Teks sudah dipilih, tekan salin di perangkat Anda.'}};
+</script></body></html>
